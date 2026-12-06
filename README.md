@@ -20,8 +20,8 @@ Open `skills/webtoon-manga-<assistant>/paste-in-chat.md` and paste it into a Cus
 ## Install as a skill
 
 ```bash
-npx skills add <owner>/webtoon-manga-skills                      # all four
-npx skills add <owner>/webtoon-manga-skills --skill webtoon-manga-claude
+npx skills add Ismail-Mirza/webtoon-manga-skills                      # all four
+npx skills add Ismail-Mirza/webtoon-manga-skills --skill webtoon-manga-claude
 ```
 
 Or copy a folder from `skills/` into your agent's skills directory (for example `~/.claude/skills/` or `.claude/skills/` for Claude Code, `.agents/skills/` for other agents).
