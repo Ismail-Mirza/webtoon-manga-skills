@@ -1,6 +1,6 @@
 # Lettering
 
-Optional, only where a Python tool can open the panel images: `python3 scripts/letter.py page.png spec.json out.png` (Pillow).
+`Optional, only where a Python tool can open the images: `python3 scripts/letter.py page.png spec.json out.png` (Pillow)`
 
 ```json
 {
@@ -18,3 +18,4 @@ Optional, only where a Python tool can open the panel images: `python3 scripts/l
 - `direction`: `rtl` for Arabic and Urdu. Needs Pillow with Raqm so Bangla, Hindi and Arabic shape correctly.
 - A font must have the script. Noto Sans Bengali has no Latin letters: give Latin text its own `font` per balloon. The script stops with an error if the text does not fit its box: enlarge the box or shorten the line.
 - Look at every lettered page at 100%.
+- Japanese and Chinese need a CJK font (for example Noto Sans CJK); vertical text is not supported, use horizontal lines.
