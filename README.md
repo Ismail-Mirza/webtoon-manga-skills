@@ -2,16 +2,22 @@
 
 Agent Skills ([agentskills.io](https://agentskills.io) format) that teach an AI assistant to make a vertical-scroll **webtoon** episode and publish it as a draft to [story.learntype.app](https://story.learntype.app) through the LearnType MCP server.
 
-| Skill | For | Draws with |
-| --- | --- | --- |
-| `learntype-webtoon-claude` | Claude | free and open tools: Pollinations FLUX, Hugging Face, a local Stable Diffusion server |
-| `learntype-webtoon-gemini` | Gemini | the Gemini image model, with reference images for on-model characters |
-| `learntype-webtoon-chatgpt` | ChatGPT | ChatGPT image generation |
-| `learntype-webtoon-grok` | Grok | the xAI image API |
+| Skill | Works in | Draws with | Key needed |
+| --- | --- | --- | --- |
+| `learntype-webtoon-gemini` | the Gemini app chat | Gemini's built-in image generation | none |
+| `learntype-webtoon-chatgpt` | ChatGPT chat | ChatGPT's built-in image generation | none |
+| `learntype-webtoon-grok` | Grok chat | Grok's built-in image generation | none |
+| `learntype-webtoon-claude` | Claude Code / Claude with scripts | free and open tools: Pollinations FLUX, Hugging Face, a local Stable Diffusion server | none (optional free Hugging Face token) |
 
-All four share one workflow: brief, script, style and cast, panels, exact lettering with Pillow (Bangla, Hindi, Arabic and any script), strips under the site's limits, then a draft on the site. Nothing goes public without an explicit yes.
+The Gemini, ChatGPT and Grok skills run **inside the chat**: script, character sheet, panels, then a **publish pack** (panel order, alt texts, story card). An admin then publishes the pack from Story Studio, or an assistant with the LearnType MCP does. The Claude skill also draws, letters and publishes by itself through scripts and the MCP. Nothing goes public without an explicit yes.
 
-## Install
+**Words in pictures:** the chat skills ask the image model to draw short balloon text and make it read every letter back. If a script such as Bangla comes out wrong, they redraw with empty balloons and the words are added afterwards with the optional `scripts/letter.py` (Pillow) or the Claude skill.
+
+## Use in a chat app (no install)
+
+Open `skills/learntype-webtoon-<assistant>/paste-in-chat.md` and paste it into a Custom GPT's instructions, a Gemini Gem, a Grok project, or the first message of a chat (each is under 8,000 characters). Then say what story you want.
+
+## Install as a skill
 
 With the open skills CLI (installs into every supported agent it finds):
 
@@ -24,14 +30,15 @@ Or by hand: copy a folder from `skills/` into your agent's skills directory (for
 
 ## Requirements
 
-- Python 3 with Pillow (`pip install pillow`) for lettering and strips; Raqm support for Bangla, Hindi and Arabic shaping (included in standard Pillow wheels).
-- An image source: nothing for Claude's free default, `GEMINI_API_KEY` for Gemini, `XAI_API_KEY` for Grok, none for ChatGPT's built-in image tool.
+- Optional lettering and strips scripts: Python 3 with Pillow (`pip install pillow`; Raqm shapes Bangla, Hindi and Arabic).
+- Gemini, ChatGPT, Grok: only the chat app with image generation. No keys, no Python.
+- Claude skill: Python 3 with Pillow; the free image backends need no key.
 - To publish: the LearnType MCP connected, with an admin account.
 
 ## Notes
 
 - Each skill folder is self-contained: `SKILL.md`, `scripts/`, `references/`.
-- The Gemini and Grok scripts call those APIs directly and are untested against the live services. Model names change: check the provider's current docs and pass `--model`.
-- Panels must reach the MCP as https links (JPEG, PNG or WebP up to 5 MB, at most 60 per episode); see `references/publishing.md`.
+- The chat skills were written from what each app is documented to do and have not been run inside those apps; check how well each model renders your script's letters on one panel first.
+- Panels are JPEG, PNG or WebP up to 5 MB each, at most 60 per episode; see `references/publishing.md`.
 
 MIT licensed.

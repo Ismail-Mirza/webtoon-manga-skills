@@ -1,19 +1,17 @@
-# Publishing to story.learntype.app with the LearnType MCP
+# Publishing the pack to story.learntype.app
 
-The LearnType MCP must be connected (its tools start with `mcp__learntype__` or are named `save_story`, `save_story_episode`, and so on). If it is not connected, stop and give the user a **publish bundle**: the strips in order, `panels.json` (an alt text per strip), title, summary, language, content label, and this list of steps.
+Panels are separate pictures, up to 60 per episode, JPEG, PNG or WebP, 5 MB or less each. They display in order, edge to edge, so for a pause leave blank space at the top or bottom of a panel. Everything below makes a **draft**: nothing is public until an admin presses publish.
 
-## Get the pictures to an https address first
+## A. By hand in Story Studio (no assistant needed)
 
-The MCP fetches pictures from an https link (JPEG, PNG or WebP, up to 5 MB each). It also accepts base64, but that is only for very small files. Host the strips anywhere public and direct (a bucket, a file host, or `upload_file_from_url` / `upload_file` to the site's own storage), and use those links as `sourceUrl`.
+1. Sign in to learntype.app as an admin and open **Admin, Story Studio**.
+2. Create or pick the author (the pen name). Create the story: title, summary, language, content label, format **Webtoon**, categories.
+3. Create the episode, then add the pictures in reading order, with each alt text from the table.
+4. Set the cover (a tall 3:4 picture is best).
+5. Open the draft, check the order on a phone, then publish or schedule it.
 
-## Steps (every step makes a draft; nothing is public)
+## B. With an assistant that has the LearnType MCP (Claude Code, Claude, or ChatGPT with the connector)
 
-1. `list_story_authors`. Reuse the pen name the user chose, or `save_story_author` (penName, lang, bio).
-2. `save_story` with `authorId`, `lang`, `title`, `summary`, `contentLabel`, **`format: "webtoon"`**, `categories` (slugs from `list_stories`). Keep the returned story id. A story's language cannot be changed later.
-3. `save_story_episode` with `storyId` and `title`. Keep the episode id. It starts as a draft.
-4. `add_story_episode_images` with the episode id and `panels: [{ sourceUrl, alt }, ...]` in reading order (up to 60). It stops at the first failure and says how many were added: re-send only the rest. (If that tool is missing, call `add_story_episode_image` once per strip.)
-5. `set_story_cover` with a tall 3:4 picture.
-6. Read the episode back with `save_story_episode` (episodeId only) and check the strips are in order.
-7. **Stop and show the user** the draft and its link. Publish only after they say yes: `set_story_episode_status` with `action: "ready"` (then `schedule_story_publish` for a time) or `"publish"` (live now).
+Paste the pack and say: "Publish this as a draft to LearnType Stories." The assistant uses, in order: `list_story_authors` (or `save_story_author`), `save_story` with `format: "webtoon"`, `save_story_episode`, `add_story_episode_images` with the panels as https links in reading order (the pictures must first be at public https addresses), `set_story_cover`. It stops at the draft and asks before publishing.
 
-Edits to a published episode are live at once, and `save_story_episode` with `blocks` replaces the whole episode: a picture left out of `blocks` is deleted for good. Read first, then edit.
+If the MCP is connected in this chat, do B yourself. Otherwise give the user A and B.

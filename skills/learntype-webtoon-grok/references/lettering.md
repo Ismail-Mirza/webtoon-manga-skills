@@ -1,6 +1,6 @@
 # Lettering
 
-`scripts/letter.py page.png spec.json out.png`
+Optional, only where a Python tool can open the panel images: `python3 scripts/letter.py page.png spec.json out.png` (Pillow).
 
 ```json
 {
